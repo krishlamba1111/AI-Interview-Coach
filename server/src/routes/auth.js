@@ -3,6 +3,7 @@ import crypto from "crypto";
 import { pool } from "../db.js";
 import { signToken, requireAuth } from "../middleware/auth.js";
 import { isNonEmptyString, isValidEmail } from "../middleware/validate.js";
+import { queueUserSheetSync } from "../services/userSheetSync.js";
 
 const router = Router();
 
@@ -39,6 +40,7 @@ router.post("/register", async (req, res) => {
       [fullName.trim(), normalizedEmail, hashPassword(password)]
     );
     const user = rows[0];
+    queueUserSheetSync();
     return res.status(201).json({ token: signToken(user), user });
   } catch (err) {
     console.error("Register error:", err);

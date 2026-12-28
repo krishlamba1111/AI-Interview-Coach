@@ -10,6 +10,7 @@ import { pool } from "./db.js";
 import { getRuntimeStatus } from "./runtimeMode.js";
 import { verifyFreeGemini, GeminiUnavailable } from "./services/geminiService.js";
 import { requireAuth } from "./middleware/auth.js";
+import { startUserSheetSync } from "./services/userSheetSync.js";
 
 dotenv.config();
 
@@ -85,4 +86,5 @@ if (process.env.GEMINI_VERIFY_ON_START !== "0") {
 }
 app.listen(port, () => {
   console.log(`AI Interview Coach API listening on http://localhost:${port}`);
+  startUserSheetSync();
 });

@@ -91,6 +91,20 @@ Open http://localhost:5173. The API database health endpoint is http://localhost
 
 ## Export registered users to Google Sheets
 
+For automatic sync, the backend supports a dedicated **AI Coach Users** tab. Configure a Google spreadsheet and an authorized Google service account with access to it. Keep the credentials file outside the repository. Enable the Google Sheets API for the account's Google Cloud project.
+
+Set these variables in the backend process environment before starting it:
+
+```text
+GOOGLE_SHEETS_SYNC_ENABLED=1
+GOOGLE_SHEETS_SPREADSHEET_ID=the_id_between_d_and_edit_in_the_sheet_url
+GOOGLE_APPLICATION_CREDENTIALS=absolute_path_to_the_local_credentials_file
+```
+
+The backend syncs names, emails and registration dates on startup, after registration and every minute while running. Failed attempts retry on the next interval. The app manages columns A–C in the dedicated tab. Passwords and password hashes are never included. Without the configuration above, no Sheets requests are made.
+
+For a one-time import, use the CSV export below.
+
 With PostgreSQL running, run `node scripts/export-users-csv.mjs` from the project folder. It creates a CSV in `exports/` containing names, emails and registration dates. This folder is excluded from Git.
 
 In Google Sheets, choose **File → Import → Upload** and select the CSV. The export is a snapshot and does not update automatically.
