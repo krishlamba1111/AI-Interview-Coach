@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: krish-project-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ai_interview_coach
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - krish_project_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ai_interview_coach"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  krish_project_pgdata:
